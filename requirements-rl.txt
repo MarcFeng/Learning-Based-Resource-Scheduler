@@ -1,0 +1,6 @@
+# Optional RL-framework smoke only; the core/demo/tests use the standard library.
+# These versions were already executed in our prior ARM64 Linux environment.
+numpy==2.4.2
+torch==2.10.0
+gymnasium==1.2.2
+stable-baselines3==2.7.1

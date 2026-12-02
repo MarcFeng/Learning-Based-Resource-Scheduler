@@ -1,0 +1,23 @@
+test_backend_frequency_failure_requests_governor_and_latches (test_controller.ControllerTests.test_backend_frequency_failure_requests_governor_and_latches) ... ok
+test_bad_policy_actions_trigger_fallback_without_frequency_request (test_controller.ControllerTests.test_bad_policy_actions_trigger_fallback_without_frequency_request) ... ok
+test_capability_frequency_entries_must_be_positive_integers (test_controller.ControllerTests.test_capability_frequency_entries_must_be_positive_integers) ... ok
+test_discovery_keeps_missing_fields_explicit_and_never_mutates_fixture (test_controller.ControllerTests.test_discovery_keeps_missing_fields_explicit_and_never_mutates_fixture) ... ok
+test_fallback_failure_is_not_reported_as_success (test_controller.ControllerTests.test_fallback_failure_is_not_reported_as_success) ... ok
+test_frequency_limits_reject_boolean_noninteger_empty_and_reversed (test_controller.ControllerTests.test_frequency_limits_reject_boolean_noninteger_empty_and_reversed) ... ok
+test_invalid_utilization_temperature_power_and_provenance_fail_closed (test_controller.ControllerTests.test_invalid_utilization_temperature_power_and_provenance_fail_closed) ... ok
+test_missing_power_requires_explicit_performance_only_mode (test_controller.ControllerTests.test_missing_power_requires_explicit_performance_only_mode) ... ok
+test_nonfinite_or_nonpositive_safety_limits_rejected (test_controller.ControllerTests.test_nonfinite_or_nonpositive_safety_limits_rejected) ... ok
+test_policy_exception_also_requests_fallback (test_controller.ControllerTests.test_policy_exception_also_requests_fallback) ... ok
+test_rejected_policy_values_keep_fault_logs_strictly_json_serializable (test_controller.ControllerTests.test_rejected_policy_values_keep_fault_logs_strictly_json_serializable) ... ok
+test_stale_future_or_nonfinite_timestamps_trigger_fallback (test_controller.ControllerTests.test_stale_future_or_nonfinite_timestamps_trigger_fallback) ... ok
+test_unavailable_fallback_governor_rejected_before_control (test_controller.ControllerTests.test_unavailable_fallback_governor_rejected_before_control) ... ok
+test_valid_sample_requests_only_an_allowed_frequency (test_controller.ControllerTests.test_valid_sample_requests_only_an_allowed_frequency) ... ok
+test_incomplete_nonincreasing_or_nonfinite_time_windows_unavailable (test_controller.EnergyMetricsTests.test_incomplete_nonincreasing_or_nonfinite_time_windows_unavailable) ... ok
+test_known_power_window_and_edp_have_synthetic_provenance (test_controller.EnergyMetricsTests.test_known_power_window_and_edp_have_synthetic_provenance) ... ok
+test_missing_invalid_power_or_mixed_sources_remain_unavailable (test_controller.EnergyMetricsTests.test_missing_invalid_power_or_mixed_sources_remain_unavailable) ... ok
+test_trapezoid_integrates_varying_power_and_hardware_label (test_controller.EnergyMetricsTests.test_trapezoid_integrates_varying_power_and_hardware_label) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.006s
+
+OK

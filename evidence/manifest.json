@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02",
+  "status": "pass",
+  "tests_per_platform": 18,
+  "platforms": [
+    "Darwin/arm64",
+    "Linux/aarch64"
+  ],
+  "demo_scenarios": 6,
+  "cross_platform_decisions_match": true,
+  "physical_hardware_validated": false,
+  "sensor_attached": false,
+  "frequency_policy_weights": "untrained framework smoke only",
+  "source_and_evidence_sha256": {
+    "project_objective.md": "d8b1c04353cdf3b80e8ec573b3477165f13db3dbb7fe4b9070b2e982b45b7d81",
+    "controller.py": "87da9bc743483972101ee4736f44db31e78839a0e736977eaa66649598161e49",
+    "demo.py": "827bcd63308065150d6f89078304970e87ab9187c5da1ce0be9b5a7d1cd381f4",
+    "tests/test_controller.py": "7b70707acac933aebe822123358f41f1ffc23f8df0ee032f11d76b12728ae257",
+    "requirements-rl.txt": "7ee8a803aeb3c1c0ae4f074bdaee74024251ded36b78b6c911621f6a90b93279",
+    "evidence/demo-host.json": "6e2a977496eab3228805af43d8370238a12474e72f8d8a6475aa0f3c1f7640e1",
+    "evidence/demo-linux-arm64.json": "57bf5462d1d3538cc5e1e8b8f4c6d116f47b20c79ddadc27986b0b7697e82812",
+    "evidence/environment-host.json": "a9e68252e80f579e618f8b0b3b799ae306c6ce765786923adc0eaf13007ce0cb",
+    "evidence/environment-linux-arm64.json": "73c06cfb3ed36cefc37ddfcd4fa5cd81bf71d9bb3c865a2b6f4c691ea9524b3a",
+    "evidence/rl-smoke-host.json": "4f814bfcd2ef8ae2821ec1ff5e20e364c2f44966d5dc27b8dee030b066d6486d",
+    "evidence/rl-smoke-linux-arm64.json": "f8cbd7af292e42cd75804062fa7832488d2343f0fdf5346b029c4252e76142c8",
+    "evidence/tests-host.txt": "f9324adbd045087ae6c411ddef25446e71d63553b730091aa03e6d145a75cf96",
+    "evidence/tests-linux-arm64.txt": "a40149d4106b3a73653565978d5552fd3161f7de29e758f8e53ec585d527f592"
+  }
+}

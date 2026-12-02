@@ -1,0 +1,11 @@
+{
+  "system": "Linux",
+  "machine": "aarch64",
+  "python": "3.13.5",
+  "versions": {
+    "numpy": "2.4.2",
+    "torch": "2.10.0",
+    "gymnasium": "1.2.2",
+    "stable-baselines3": "2.7.1"
+  }
+}

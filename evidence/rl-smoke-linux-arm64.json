@@ -1,0 +1,181 @@
+{
+  "phase": "software_core_feasibility",
+  "system": "Linux",
+  "machine": "aarch64",
+  "sensor_attached": false,
+  "telemetry_source": "synthetic",
+  "actuation": "dry_run",
+  "policy": "SB3_untrained_inference_smoke",
+  "frequencies_and_temperature_limit": "fixture values; not verified Pi capabilities or limits",
+  "capability_discovery": [
+    {
+      "policy": "policy0",
+      "related_cpus": "0 1 2 3",
+      "scaling_available_frequencies": "600000 1200000 1800000",
+      "scaling_available_governors": "userspace schedutil performance",
+      "scaling_governor": "schedutil",
+      "scaling_min_freq": "600000",
+      "scaling_max_freq": "1800000",
+      "scaling_cur_freq": "600000",
+      "cpuinfo_cur_freq": null,
+      "scaling_driver": "fixture-only"
+    }
+  ],
+  "decisions": [
+    {
+      "scenario": "software_only_without_sensor",
+      "telemetry": {
+        "timestamp_s": 0.0,
+        "utilization": 0.8,
+        "temperature_c": 45.0,
+        "observed_frequency_khz": 600000,
+        "power_w": null,
+        "source": "synthetic"
+      },
+      "invalid_nonfinite_fields": [],
+      "backend_mode": "dry_run",
+      "policy_domain": "policy0",
+      "requested_frequency_khz": 600000,
+      "status": "requested",
+      "reason": null,
+      "fallback_governor": null,
+      "operations": [
+        [
+          "request_frequency_khz",
+          600000
+        ]
+      ]
+    },
+    {
+      "scenario": "low_load",
+      "telemetry": {
+        "timestamp_s": 0.0,
+        "utilization": 0.2,
+        "temperature_c": 45.0,
+        "observed_frequency_khz": 600000,
+        "power_w": null,
+        "source": "synthetic"
+      },
+      "invalid_nonfinite_fields": [],
+      "backend_mode": "dry_run",
+      "policy_domain": "policy0",
+      "requested_frequency_khz": 600000,
+      "status": "requested",
+      "reason": null,
+      "fallback_governor": null,
+      "operations": [
+        [
+          "request_frequency_khz",
+          600000
+        ]
+      ]
+    },
+    {
+      "scenario": "sensor_required_but_missing",
+      "telemetry": {
+        "timestamp_s": 0.0,
+        "utilization": 0.8,
+        "temperature_c": 45.0,
+        "observed_frequency_khz": 600000,
+        "power_w": null,
+        "source": "synthetic"
+      },
+      "invalid_nonfinite_fields": [],
+      "backend_mode": "dry_run",
+      "policy_domain": "policy0",
+      "requested_frequency_khz": null,
+      "status": "fallback_requested",
+      "reason": "Power unavailable; sensor-required mode cannot continue.",
+      "fallback_governor": "schedutil",
+      "operations": [
+        [
+          "request_governor",
+          "schedutil"
+        ]
+      ]
+    },
+    {
+      "scenario": "temperature_guard",
+      "telemetry": {
+        "timestamp_s": 0.0,
+        "utilization": 0.8,
+        "temperature_c": 80,
+        "observed_frequency_khz": 600000,
+        "power_w": null,
+        "source": "synthetic"
+      },
+      "invalid_nonfinite_fields": [],
+      "backend_mode": "dry_run",
+      "policy_domain": "policy0",
+      "requested_frequency_khz": null,
+      "status": "fallback_requested",
+      "reason": "Temperature limit reached.",
+      "fallback_governor": "schedutil",
+      "operations": [
+        [
+          "request_governor",
+          "schedutil"
+        ]
+      ]
+    },
+    {
+      "scenario": "stale_telemetry",
+      "telemetry": {
+        "timestamp_s": 0.0,
+        "utilization": 0.8,
+        "temperature_c": 45.0,
+        "observed_frequency_khz": 600000,
+        "power_w": null,
+        "source": "synthetic"
+      },
+      "invalid_nonfinite_fields": [],
+      "backend_mode": "dry_run",
+      "policy_domain": "policy0",
+      "requested_frequency_khz": null,
+      "status": "fallback_requested",
+      "reason": "Stale or future telemetry.",
+      "fallback_governor": "schedutil",
+      "operations": [
+        [
+          "request_governor",
+          "schedutil"
+        ]
+      ]
+    },
+    {
+      "scenario": "frequency_interface_failure",
+      "telemetry": {
+        "timestamp_s": 0.0,
+        "utilization": 0.8,
+        "temperature_c": 45.0,
+        "observed_frequency_khz": 600000,
+        "power_w": null,
+        "source": "synthetic"
+      },
+      "invalid_nonfinite_fields": [],
+      "backend_mode": "dry_run",
+      "policy_domain": "policy0",
+      "requested_frequency_khz": 600000,
+      "status": "fallback_requested",
+      "reason": "injected frequency-interface failure",
+      "fallback_governor": "schedutil",
+      "operations": [
+        [
+          "request_governor",
+          "schedutil"
+        ]
+      ]
+    }
+  ],
+  "physical_energy": {
+    "energy_j": null,
+    "edp_j_s": null,
+    "status": "unavailable"
+  },
+  "synthetic_formula_check": {
+    "energy_j": 4.0,
+    "edp_j_s": 8.0,
+    "status": "synthetic_formula_check"
+  },
+  "fixture_files_unchanged": true
+}

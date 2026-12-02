@@ -1,0 +1,6 @@
+# Local interpreters and scratch outputs; small phase evidence is versioned.
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+outputs/
