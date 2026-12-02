@@ -122,7 +122,7 @@ benchmark conclusions require the later measurements below.
 ## Next integration phase
 
 1. Discover the Pi's actual CPUFreq domains, states, governors and permissions.
-   Implement and verify a writable backend, requested/observed-state logging,
+   Physically verify the new `pi_adapter.py` backend and requested/observed-state logging,
    controlled shutdown restoration and real fallback behavior. Preserve hardware
    protections; do not infer independently adjustable clocks from core count.
 2. Implement Linux telemetry collection with a common monotonic time basis,
@@ -144,3 +144,9 @@ benchmark conclusions require the later measurements below.
 Sensor integration, physical frequency switching, collected traces, trained
 energy-aware decisions and hardware energy improvement are not completed claims
 of the current no-hardware software phase.
+
+The CPUFreq backend increment implements a context-managed writer behind the
+existing interface. Its tests use temporary files: supported requests, startup
+rollback, normal restoration, retained automatic fallback and visible cleanup
+errors. This advances adapter implementation without completing the physical
+validation milestone. `adapter_demo.py` is the reproducible integration example.

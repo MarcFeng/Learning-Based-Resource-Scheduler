@@ -1,0 +1,93 @@
+{
+  "system": "Linux",
+  "machine": "aarch64",
+  "python": "3.13.5",
+  "execution": "temporary_file_fixture",
+  "hardware_validated": false,
+  "sensor_attached": false,
+  "frequency_values": "illustrative fixture only",
+  "scenarios": [
+    {
+      "scenario": "normal_restore",
+      "initial_governor": "performance",
+      "request": {
+        "telemetry": {
+          "timestamp_s": 0.0,
+          "utilization": 0.8,
+          "temperature_c": 45.0,
+          "observed_frequency_khz": 1200000,
+          "power_w": null,
+          "source": "synthetic"
+        },
+        "invalid_nonfinite_fields": [],
+        "backend_mode": "cpufreq_sysfs",
+        "policy_domain": "policy0",
+        "requested_frequency_khz": 1800000,
+        "status": "requested",
+        "reason": null,
+        "fallback_governor": null
+      },
+      "state_after_request": {
+        "policy": "policy0",
+        "active": true,
+        "disarmed": false,
+        "governor": "userspace",
+        "last_requested_frequency_khz": 1800000,
+        "scaling_cur_freq_khz": 1200000,
+        "hardware_frequency_khz": null
+      },
+      "fault": null,
+      "final_governor": "performance",
+      "speed_interface_exists": true
+    },
+    {
+      "scenario": "missing_interface_fallback",
+      "initial_governor": "userspace",
+      "request": {
+        "telemetry": {
+          "timestamp_s": 0.0,
+          "utilization": 0.8,
+          "temperature_c": 45.0,
+          "observed_frequency_khz": 1200000,
+          "power_w": null,
+          "source": "synthetic"
+        },
+        "invalid_nonfinite_fields": [],
+        "backend_mode": "cpufreq_sysfs",
+        "policy_domain": "policy0",
+        "requested_frequency_khz": 1800000,
+        "status": "requested",
+        "reason": null,
+        "fallback_governor": null
+      },
+      "state_after_request": {
+        "policy": "policy0",
+        "active": true,
+        "disarmed": false,
+        "governor": "userspace",
+        "last_requested_frequency_khz": 1800000,
+        "scaling_cur_freq_khz": 1200000,
+        "hardware_frequency_khz": null
+      },
+      "fault": {
+        "telemetry": {
+          "timestamp_s": 0.0,
+          "utilization": 0.8,
+          "temperature_c": 45.0,
+          "observed_frequency_khz": 1200000,
+          "power_w": null,
+          "source": "synthetic"
+        },
+        "invalid_nonfinite_fields": [],
+        "backend_mode": "cpufreq_sysfs",
+        "policy_domain": "policy0",
+        "requested_frequency_khz": 1800000,
+        "status": "fallback_requested",
+        "reason": "[Errno 2] No such file or directory: '/tmp/pi-adapter-fixture-40wft5jh/missing_interface_fallback/policy0/scaling_setspeed'",
+        "fallback_governor": "schedutil"
+      },
+      "final_governor": "schedutil",
+      "speed_interface_exists": false
+    }
+  ]
+}

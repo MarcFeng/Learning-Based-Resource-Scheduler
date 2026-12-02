@@ -39,8 +39,9 @@ supported-frequency filtering, stale/invalid-data checks, a temperature guard,
 policy/backend error handling, a latched fallback path, and energy/EDP arithmetic.
 `demo.py` connects these components using temporary CPUFreq-shaped files and
 synthetic samples. `DryRunBackend` records requested operations; it cannot modify
-the host's frequency or governor. The same controller accepts a future backend
-with `apply_frequency(khz)` and `fallback(governor)` operations.
+the host's frequency or governor. The same controller now accepts the
+`LinuxCPUFreqBackend` adapter with `apply_frequency(khz)` and `fallback(governor)`
+operations; its interface tests are described below.
 
 Frequencies use kHz, utilization is a fraction in [0,1], temperature uses degrees
 Celsius, timestamps use seconds on a common time basis, and power uses watts or
@@ -79,7 +80,7 @@ The procedure was:
 5. Repeat the demo and untrained RL-framework smoke in Linux ARM64.
 6. Retain JSON evidence and test output with explicit source and backend labels.
 
-No physical Pi, INA219, live sysfs writer, or privileged hardware operation was
+No physical Pi, INA219, live sysfs writes, or privileged hardware operation was
 used. Fixture frequencies and temperature limits are illustrative test values,
 not a discovered Pi table or a hardware safety recommendation.
 
@@ -89,7 +90,7 @@ not a discovered Pi table or a hardware safety recommendation.
 |---|---|---|
 | Set up development tools | Python core runs on host and ARM64 Linux; optional existing RL framework initializes and predicts | `requirements-rl.txt`, README commands, environment manifest and RL-smoke JSON |
 | Implement core components | Capability discovery, telemetry contract, policy boundary, action checks, backend interface, fallback and energy arithmetic | `controller.py`, `demo.py` |
-| Validate technical feasibility | 18 tests passed on each platform | `evidence/tests-host.txt`, `evidence/tests-linux-arm64.txt` |
+| Validate technical feasibility | Initial core: 18 tests per platform; CPUFreq increment: 42 total per platform | Original and `pi-adapter-tests-*` records in `evidence/` |
 | Demonstrate initial functionality | Six demo scenarios produce expected request/fallback intentions with unchanged fixture controls | Host/Linux demo JSON |
 | Facilitate later Pi integration | Hardware dependencies are confined to adapter boundaries and target discovery | Backend protocol and integration sequence in `PHASE_PLAN.md` |
 
@@ -130,8 +131,8 @@ timing, thermal response or energy savings. Replay is not a hardware simulator.
 No Pi traces have been collected, and fixed traces alone cannot predict the
 outcomes of unchosen actions without an action-conditioned model or measurements.
 
-Next, implement the writable Pi backend and OS/sensor readers, test shutdown
-restoration and actual fallback, and validate measurement placement/calibration.
+Next, physically verify the writable Pi backend, implement OS/sensor readers,
+test real shutdown restoration and fallback, and validate measurement placement/calibration.
 The INA219 chip provides current/voltage/power monitoring, but its datasheet does
 not validate a particular breakout board, wiring or whole-system measurement
 boundary. [TI INA219 documentation](https://www.ti.com/product/INA219)
@@ -141,3 +142,26 @@ observation/action/reward contract and train/evaluate the frequency controller.
 Compare energy with an explicit latency budget and thermal constraints, report
 controller overhead, and classify fallback trials separately. Keep affinity
 fixed for the primary comparison; evaluate it separately before joint control.
+
+## CPUFreq adapter implementation increment
+
+`pi_adapter.py` implements the writable Linux CPUFreq interface. Construction is
+read-only; a context-managed session captures the prior governor, requires the
+driver's explicit frequency table/userspace support, validates each request
+against current limits, and writes existing control attributes without creating
+missing files. Normal cleanup restores the captured governor/request, while a
+successfully selected automatic fallback remains active. Startup, request and
+restoration errors remain visible. Requested and reported frequency are distinct.
+
+The adapter has been tested with ordinary temporary files on macOS ARM64 and
+Linux ARM64. The expanded suite has 42 tests, including startup rollback, Ctrl+C
+cleanup, original-userspace restoration, retained fallback, changing limits,
+permission errors, missing interfaces, and retryable restoration failure. The
+original 18-test evidence remains the initial-core baseline; the new records use
+the `pi-adapter-*` prefix. `adapter_demo.py` wires this backend into the unchanged
+controller for a normal request and a disappearing-interface fault.
+
+These are software/interface checks. They do not validate Pi driver acceptance,
+actual clocks, power or thermal response. No live policy was changed. The caller
+must establish exclusive domain control and use context cleanup; service-level
+handling of termination/power loss remains outside this increment.

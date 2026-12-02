@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-02",
+  "status": "pass",
+  "tests_per_platform": 42,
+  "platforms": [
+    "Darwin/arm64",
+    "Linux/aarch64"
+  ],
+  "adapter_scenarios": 2,
+  "equivalent_scenario_outcomes": true,
+  "execution": "temporary_file_fixture",
+  "hardware_validated": false,
+  "sha256": {
+    "pi_adapter.py": "5c57093f13db10906d7316e947a09b0adb5598d74a2e2c324ca0989a13a48218",
+    "adapter_demo.py": "131a490f28ccda06b2d62fe58c7923267101a170eac6dcd3afac7d241834eaf9",
+    "controller.py": "87da9bc743483972101ee4736f44db31e78839a0e736977eaa66649598161e49",
+    "tests/test_pi_adapter.py": "3f3888a4ac0bf8002057e3090db0062f391fc883c391508475bfb34d2bdbccad",
+    "evidence/pi-adapter-fixture-host.json": "ff37d79a4307b9e4b7033e892be939def08b1391a50998ca19eccf06a93f8e63",
+    "evidence/pi-adapter-fixture-linux-arm64.json": "a4147b2261937b0d99b6f85cd84c4b660d2498d7314bfa2230b7d1db5c188b68",
+    "evidence/pi-adapter-tests-host.txt": "e6c5d8dd3c2d91ccac65a4051596b697d5a3d3e48dc72f476809732f3ebbcaea",
+    "evidence/pi-adapter-tests-linux-arm64.txt": "31f480056002b1702656bb0cf23f39c76d83bb4d4600e0680b33af1d82c6eeb9"
+  }
+}
