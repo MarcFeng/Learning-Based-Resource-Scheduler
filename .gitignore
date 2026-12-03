@@ -1,6 +1,12 @@
-# Local interpreters and scratch outputs; small phase evidence is versioned.
+# Local interpreters and generated files.
 .venv/
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# New runs stay local; deliberately selected evidence/ records are versioned.
 outputs/
+
+# Personal notes stay local. The canonical handoff lives outside this repo.
+/local/
+/handoff.md
